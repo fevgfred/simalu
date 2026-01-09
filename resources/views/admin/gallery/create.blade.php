@@ -1,0 +1,90 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="min-h-screen bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <a href="{{ route('admin.gallery.index') }}" class="text-primary hover:underline font-semibold">← Kembali ke Daftar Galeri</a>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-8">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6" style="font-family: 'Rubik'">Tambah Galeri Baru</h2>
+
+            @if ($errors->any())
+                <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>• {{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('admin.gallery.store') }}" enctype="multipart/form-data">
+                @csrf
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Judul *</label>
+                    <input 
+                        type="text" 
+                        name="title" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('title') border-red-500 @enderror"
+                        value="{{ old('title') }}"
+                        placeholder="Masukkan judul galeri"
+                        required
+                    >
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Deskripsi</label>
+                    <textarea 
+                        name="description" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary h-24 @error('description') border-red-500 @enderror"
+                        placeholder="Masukkan deskripsi galeri"
+                    >{{ old('description') }}</textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Kategori</label>
+                    <input 
+                        type="text" 
+                        name="category" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                        value="{{ old('category') }}"
+                        placeholder="Contoh: Acara, Wisata, Pembangunan"
+                    >
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Gambar *</label>
+                    <input 
+                        type="file" 
+                        name="image" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('image') border-red-500 @enderror"
+                        accept="image/*"
+                        required
+                    >
+                    <p class="text-sm text-gray-500 mt-2">Format: JPG, PNG, GIF (Maks 2MB)</p>
+                </div>
+
+                <div class="flex gap-4">
+                    <button 
+                        type="submit" 
+                        class="bg-primary hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-lg transition"
+                    >
+                        Buat Galeri
+                    </button>
+                    <a 
+                        href="{{ route('admin.gallery.index') }}" 
+                        class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-8 rounded-lg transition"
+                    >
+                        Batal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
